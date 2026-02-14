@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Play Tic-Tac-Toe online with friends or against the computer. Track your wins and losses on the leaderboard." />
+    <title>Tic-Tac-Toe | Play Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <!-- ═══════ PARTICLES BACKGROUND ═══════ -->
+    <div id="particles"></div>
+
+    <!-- ═══════ MAIN CONTAINER ═══════ -->
+    <div class="container">
+
+        <!-- ─── HEADER ─── -->
+        <header>
+            <h1 class="logo">
+                <span class="logo-x">✕</span>
+                <span class="logo-text">Tic-Tac-Toe</span>
+                <span class="logo-o">○</span>
+            </h1>
+        </header>
+
+        <!-- ═══════ SCREEN: MODE SELECTION ═══════ -->
+        <section id="screen-menu" class="screen active">
+            <div class="card glass">
+                <h2>Choose Game Mode</h2>
+                <div class="mode-buttons">
+                    <button id="btn-pvp" class="btn btn-pvp" onclick="selectMode('pvp')">
+                        <span class="btn-icon">👥</span>
+                        <span class="btn-label">Player vs Player</span>
+                    </button>
+                    <button id="btn-pvc" class="btn btn-pvc" onclick="selectMode('pvc')">
+                        <span class="btn-icon">🤖</span>
+                        <span class="btn-label">Player vs Computer</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Player Name Inputs -->
+            <div id="name-inputs" class="card glass" style="display:none;">
+                <h2>Enter Player Names</h2>
+                <div class="input-group">
+                    <label for="input-player-x">Player X</label>
+                    <input type="text" id="input-player-x" placeholder="e.g. Alice" maxlength="20" />
+                </div>
+                <div id="player-o-group" class="input-group">
+                    <label for="input-player-o">Player O</label>
+                    <input type="text" id="input-player-o" placeholder="e.g. Bob" maxlength="20" />
+                </div>
+                <button id="btn-start" class="btn btn-start" onclick="startGame()">
+                    🎮 Start Game
+                </button>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="card glass leaderboard-card">
+                <h2>🏆 Leaderboard</h2>
+                <div id="leaderboard-menu">
+                    <p class="muted">No games played yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════ SCREEN: GAME BOARD ═══════ -->
+        <section id="screen-game" class="screen">
+            <div class="game-info">
+                <div id="info-player-x" class="player-badge badge-x">
+                    <span class="badge-piece">✕</span>
+                    <span class="badge-name" id="label-x">Player X</span>
+                </div>
+                <div id="turn-indicator" class="turn-indicator">
+                    <span id="turn-text">X's turn</span>
+                </div>
+                <div id="info-player-o" class="player-badge badge-o">
+                    <span class="badge-piece">○</span>
+                    <span class="badge-name" id="label-o">Player O</span>
+                </div>
+            </div>
+
+            <div id="board" class="board">
+                <button class="cell" data-index="0" onclick="makeMove(0)"></button>
+                <button class="cell" data-index="1" onclick="makeMove(1)"></button>
+                <button class="cell" data-index="2" onclick="makeMove(2)"></button>
+                <button class="cell" data-index="3" onclick="makeMove(3)"></button>
+                <button class="cell" data-index="4" onclick="makeMove(4)"></button>
+                <button class="cell" data-index="5" onclick="makeMove(5)"></button>
+                <button class="cell" data-index="6" onclick="makeMove(6)"></button>
+                <button class="cell" data-index="7" onclick="makeMove(7)"></button>
+                <button class="cell" data-index="8" onclick="makeMove(8)"></button>
+            </div>
+
+            <!-- Result Overlay -->
+            <div id="result-overlay" class="result-overlay" style="display:none;">
+                <div class="result-card glass">
+                    <h2 id="result-text">🏆 Player X Wins!</h2>
+                    <div class="result-buttons">
+                        <button class="btn btn-play-again" onclick="playAgain()">🔄 Play Again</button>
+                        <button class="btn btn-back-menu" onclick="backToMenu()">🏠 Menu</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
